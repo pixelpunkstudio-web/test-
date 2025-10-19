@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply antialiased;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    @apply text-black bg-white;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-gray-200;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+/* Swiper Custom Styles */
+.graphics-swiper .swiper-button-next,
+.graphics-swiper .swiper-button-prev,
+.videos-swiper .swiper-button-next,
+.videos-swiper .swiper-button-prev {
+  color: #000;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  transition: all 0.3s ease;
+}
+
+.graphics-swiper .swiper-button-next:hover,
+.graphics-swiper .swiper-button-prev:hover,
+.videos-swiper .swiper-button-next:hover,
+.videos-swiper .swiper-button-prev:hover {
+  background: #000;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.graphics-swiper .swiper-button-next:after,
+.graphics-swiper .swiper-button-prev:after,
+.videos-swiper .swiper-button-next:after,
+.videos-swiper .swiper-button-prev:after {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.graphics-swiper .swiper-pagination,
+.videos-swiper .swiper-pagination {
+  bottom: -40px;
+}
+
+.graphics-swiper .swiper-pagination-bullet,
+.videos-swiper .swiper-pagination-bullet {
+  background: #d1d5db;
+  opacity: 1;
+  width: 12px;
+  height: 12px;
+  transition: all 0.3s ease;
+}
+
+.graphics-swiper .swiper-pagination-bullet-active,
+.videos-swiper .swiper-pagination-bullet-active {
+  background: #000;
+  transform: scale(1.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .graphics-swiper .swiper-button-next,
+  .graphics-swiper .swiper-button-prev,
+  .videos-swiper .swiper-button-next,
+  .videos-swiper .swiper-button-prev {
+    display: none;
+  }
+  
+  .graphics-swiper .swiper-pagination,
+  .videos-swiper .swiper-pagination {
+    bottom: -30px;
+  }
+}
+
+/* Ensure carousel items are properly sized */
+.graphics-swiper .swiper-slide,
+.videos-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+  align-items: stretch;
+}
+
+.graphics-swiper .swiper-slide figure,
+.videos-swiper .swiper-slide figure {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Touch/swipe improvements */
+.graphics-swiper,
+.videos-swiper {
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.graphics-swiper .swiper-slide,
+.videos-swiper .swiper-slide {
+  cursor: grab;
+}
+
+.graphics-swiper .swiper-slide:active,
+.videos-swiper .swiper-slide:active {
+  cursor: grabbing;
+}
